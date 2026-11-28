@@ -1,0 +1,27 @@
+Lidarr (Unofficial) is a companion app for people who run their own Lidarr server. Browse your music library, search for albums, follow downloads and fix what is missing, all from a clean, modern mobile interface.
+
+NO ACCOUNT. NO DATABASE.
+There is no sign-up and no login. On first launch you enter the address of your server and your Lidarr API key. That's it. Your settings stay on your device.
+
+RESILIENT CONNECTION
+Set a primary and a secondary URL (for example your home network address and your public domain). If the primary one can't be reached, the app switches to the secondary one automatically.
+
+FEATURES
+• Library: artist grid or list, search, filters and per-artist track progress
+• Artist details: albums, monitoring toggles, automatic search, refresh and delete
+• Album details: track list, file and audio info, per-album history and manual (interactive) search
+• Manual search that keeps running in the background, even when indexers take minutes to answer, then lets you grab the release you want
+• Manual import for downloads waiting for your action
+• Add artist: look up by name or MusicBrainz id, choose root folder, quality and metadata profile and monitoring
+• Calendar: upcoming and recent album releases grouped by day
+• Activity: live download queue with remove/blocklist, plus history
+• Wanted: list missing albums and search for one or all of them
+• Server status: version, health checks and disk space
+• Fast: your library is cached locally and opens instantly, then refreshes in the background
+• Material 3 design with a dark theme
+
+REQUIREMENTS
+You need a running Lidarr instance that your phone can reach (API v1) and its API key, found under Settings > General > Security in Lidarr.
+
+DISCLAIMER
+This app is not affiliated with, endorsed by or sponsored by the Lidarr project. Lidarr and its logo are the property of their respective owners and are used here under their open-source license. The app does not collect, store or share any personal data; it only talks to the server addresses you provide.
