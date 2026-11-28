@@ -51,7 +51,9 @@ void main() {
         calls.add('${r.method} ${r.url.path}?${r.url.query}');
         if (r.method == 'POST') grabBody = r.body;
         return http.Response(
-          r.method == 'GET' ? '[{"guid":"g","indexerId":2}]' : '{}',
+          r.method == 'GET'
+              ? '[{"guid":"g","indexerId":2,"infoUrl":"https://example.com/release"}]'
+              : '{}',
           200,
         );
       }),
@@ -59,6 +61,7 @@ void main() {
     final list = await api.releases(7);
     await api.grabRelease('g', 2);
     expect(list.single['guid'], 'g');
+    expect(list.single['infoUrl'], 'https://example.com/release');
     expect(calls, ['GET /api/v1/release?albumId=7', 'POST /api/v1/release?']);
     expect(grabBody, '{"guid":"g","indexerId":2}');
   });

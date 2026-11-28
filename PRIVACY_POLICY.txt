@@ -1,6 +1,6 @@
 PRIVACY POLICY - Lidarr (unofficial) for Android
 Package: com.rumd3x.lidarr
-Last updated: 2026-11-13
+Last updated: 2026-11-28
 
 1. ABOUT THIS APP
 
@@ -38,6 +38,10 @@ other services (indexers, download clients, metadata providers, cover art
 hosts); this is controlled by your server and not by this app. Cover
 images may be loaded from the addresses your server provides.
 
+When you tap a release info link, the app passes the URL supplied by Lidarr
+to your browser without adding the Lidarr API key or request headers. The
+browser connects to the destination under its own privacy settings.
+
 The app permits unencrypted HTTP connections because Lidarr servers are
 often reached over a local network. If you use HTTP outside a trusted
 network, your data may be visible to others on that network. We recommend
@@ -45,8 +49,8 @@ HTTPS whenever possible.
 
 5. DEMO MODE
 
-Demo mode uses built-in sample data. In demo mode no data is sent to any
-server and no network connection to a Lidarr server is made.
+Demo mode serves built-in sample data on your device. If you tap the
+sample release info link, your browser opens example.com.
 
 6. PERMISSIONS
 

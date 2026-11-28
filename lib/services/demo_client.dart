@@ -654,6 +654,7 @@ class DemoServer {
         'indexerId': 1,
         'indexer': 'Demo Indexer',
         'title': 'Sample.Artist-Sample.Album-WEB-${r.$1.replaceAll(' ', '.')}',
+        if (i == 0) 'infoUrl': 'https://example.com/',
         'size': r.$3,
         'seeders': r.$4,
         'leechers': r.$4 ~/ 4,

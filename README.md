@@ -30,7 +30,7 @@
 |---|---|
 | **Artists** | Cover grid/list, filters, search, per-artist progress |
 | **Artist detail** | Albums list, monitor toggles, automatic search, refresh, delete |
-| **Album detail** | Track list and file info, per-album history, manual (interactive) search with long-running background queries |
+| **Album detail** | Track list and file info, per-album history, manual search with background queries, sortable releases and browser links |
 | **Add artist** | Lookup by name or `lidarr:MBID`, pick root folder, quality profile, metadata profile and monitor mode |
 | **Calendar** | Upcoming and recent albums grouped by day |
 | **Activity** | Live download queue with badge (remove/blocklist, manual import) and history |

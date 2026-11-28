@@ -5,7 +5,7 @@ Navigation: bottom bar with **Artists · Calendar · Activity · Wanted · More*
 ## Setup / Connection (`setup_screen.dart`)
 - Official Lidarr logo header, primary URL, secondary URL (fallback), API key (hidden, toggle visibility).
 - URLs are normalized (adds `http://`, strips trailing `/`) and validated.
-- **Try demo** button: runs the whole app against a built-in fake Lidarr (`services/demo_client.dart`) with sample artists, albums, tracks, queue, calendar, history and releases. No network or credentials; edits are kept in memory only. "Disconnect & clear data" leaves demo mode.
+- **Try demo** button: runs the whole app against a built-in fake Lidarr (`services/demo_client.dart`) with sample artists, albums, tracks, queue, calendar, history and releases. Demo API requests run locally without credentials. Edits stay in memory. "Disconnect & clear data" leaves demo mode.
 - Connection test (`GET /system/status`) before saving. Same screen is reused (editing mode) from More → Connection settings.
 
 ## Artists (`artist_list_screen.dart`)
@@ -37,6 +37,8 @@ Opened by tapping an album (artist detail, Calendar, Wanted); the manual-search 
 - Starts only when the user taps "Search indexers" (never automatically, to avoid needless indexer queries).
 - Interactive release search for an album: lists releases from all indexers with quality, size, age, indexer, seeders/leechers (torrent) or usenet (protocol is read from the `protocol` field, which Lidarr sends as `TorrentDownloadProtocol` / `UsenetDownloadProtocol`), custom-format score, and rejection reasons.
 - Rejected releases are hidden by default (toggle); grabbing a rejected one asks for confirmation. Grab sends it to the download client.
+- **Order by** defaults to Lidarr order. Sort the visible releases by age (newest or oldest), size (largest or smallest), most seeders, highest custom format score, or title (A–Z). Ties keep Lidarr order.
+- The browser button opens the release information page when Lidarr supplies an HTTP or HTTPS `infoUrl`.
 - **Long-running by design:** indexer queries can take minutes. The request uses a 5-minute timeout (`LidarrApi.releaseTimeout`) and runs inside `AppState.manualSearch`, not in the screen, so the user can leave and come back. The album's search button shows a spinner while running and a badge when results are ready. Results are kept in memory until restart/disconnect; "Search again" re-runs.
 - `GET /release?albumId=`, `POST /release` (`guid`, `indexerId`)
 
